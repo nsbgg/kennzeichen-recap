@@ -88,6 +88,8 @@ Wenn du bei jedem Start denselben Katalog nutzen möchtest, lege deine Datei als
 1. Führe `npm ci`, `npm run dist`, `npm test` und `npm run test:import` aus.
 2. Verwende **ausschließlich den Inhalt von `dist/`** für das statische Hosting. Das Verzeichnis wird aus einer festen [Dateiliste](release.cjs) erstellt. Relative Pfade unterstützen Unterverzeichnisse.
 
+Beim Teilen der Website verwenden Messenger und soziale Netzwerke die Vorschaugrafik [share.jpg](share.jpg) mit 1200 × 630 Pixeln. Passe bei einer eigenen Domain die absoluten URLs für Canonical, Open Graph und die X-Karte in `index.html` an.
+
 Ein persönliches Backup gehört außerhalb des Repositorys. Prüfe vor jedem Commit die Dateiliste mit `git status --short`. Die Ignore-Regeln erfassen bekannte Dateinamen und Verzeichnisse, können aber beliebig umbenannte Dateien nicht sicher erkennen.
 
 ## Herkunft und Lizenzen

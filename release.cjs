@@ -3,7 +3,7 @@ const path=require('node:path');
 
 // Share a positive list between the local server and the static release.
 const assets=[
-  'index.html','style.css','road.png','logo.svg','offline.js','LICENSE',
+  'index.html','style.css','road.png','share.jpg','logo.svg','offline.js','LICENSE',
   'app.js','art.js','archive.js','backup.js','catalog.js','core.js','motion.js',
   'outlines.js','playback.js','render.js','resources.js','story.js','year-picker.js',
   'vendor/sql-wasm.js','vendor/sql-wasm.wasm','vendor/pako.min.js',
