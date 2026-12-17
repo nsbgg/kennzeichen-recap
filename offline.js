@@ -768,7 +768,20 @@
     return data;
   }
 
-  // Only the optional, locally generated companion file is executed. User uploads are JSON.
+  // Fetch the pinned document as text. Never render its HTML or execute its scripts.
+  async function publicCatalog(){
+    const response=await fetch('https://raw.githubusercontent.com/DerWahreManni/DerWahreManni.github.io/d49f872336a160206d2742959dcfe652467d680f/fehlende-kennzeichen-druckvorlage.html',{
+      integrity:'sha256-4IQqKhk2+59SpCX/1nZETo/eSoIkQZG09UO/vW8chyk=',
+      credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
+      signal:AbortSignal.timeout(6000)
+    });
+    if(!response.ok)return [];
+    const source=await response.text();
+    const json=source.match(/<script id="plateMapping" type="application\/json">([\s\S]*?)<\/script>/);
+    return json?validateCatalog(JSON.parse(json[1])):[];
+  }
+
+  // Keep the local entry point for older cached copies of app.js.
   async function localCatalog(){
     if(location.protocol==='file:'){
       const encoded=await new Promise(resolve=>{
@@ -788,10 +801,15 @@
     return validateCatalog(await response.json());
   }
 
+  function loadCatalog(){
+    const local=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname);
+    return (local?localCatalog():publicCatalog()).catch(()=>[]);
+  }
+
   const $=s=>document.querySelector(s);
   const dialog=$('#presentation'),covers=$('#covers'),card=$('#card');
   let tables=[],rows=[],model=null,loadId=0;
-  let mapping=[],mappingPromise,extraTable,dateKey;
+  let mapping=[],mappingPromise=loadCatalog(),extraTable,dateKey;
 
   function status(s,error=false){
     $('#status').textContent=s;
@@ -915,7 +933,6 @@
       const buffer=await file.arrayBuffer();
       if(id!==loadId)return;
       const bytes=decodeBackup(new Uint8Array(buffer),window.pako.Inflate);
-      mappingPromise??=localCatalog().catch(()=>[]);
       const [{loaded,seen},catalog]=await Promise.all([loadTables(bytes),mappingPromise]);
       if(id!==loadId)return;
       tables=loaded;

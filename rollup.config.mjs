@@ -13,6 +13,10 @@ export default {
   },
   plugins:[{
     name:'local-resources',
+    resolveId(source,importer){
+      // Static hosting versions module URLs. The offline build reads the file directly.
+      if(source.startsWith('./')&&source.includes('?v='))return this.resolve(source.split('?')[0],importer);
+    },
     load(id){
       if(id!==resolve('resources.js'))return null;
       return `

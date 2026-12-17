@@ -40,7 +40,7 @@
       bundle.onerror = failed;
       document.head.append(bundle);
     } else {
-      import('./app.js').catch(failed);
+      import('./app.js?v=2').catch(failed);
     }
   </script>
 </head>
@@ -95,7 +95,7 @@
       <p id="privacy"><svg aria-hidden="true"><use href="#lock"/></svg>Deine Daten bleiben auf deinem Gerät.</p>
       <p id="status" role="status"></p>
       <div id="catalog-box" hidden>
-        <p>Für Ortsnamen, Länderkürzel und Glückwunschkarten kannst du einen eigenen Kennzeichenkatalog laden.</p>
+        <p>Kein Katalog geladen. Für Ortsnamen, Länderkürzel und Glückwunschkarten kannst du einen eigenen Katalog auswählen.</p>
         <label class="button">Katalog laden (JSON)<input id="catalog" type="file" accept=".json,application/json"></label>
         <p id="catalog-status" role="status"></p>
       </div>
@@ -139,7 +139,7 @@
     <li>Erstelle in der App Kennzeichensammler ein Backup.</li>
     <li>Wähle die Datei hier aus oder ziehe sie ins Fenster. Unterstützt werden SQLite- und KX1-Backups bis 30 MB, auch komprimiert.</li>
     <li>Wähle dein Sammeljahr. Die Story zählt alle gespeicherten Funde aus diesem Jahr. Mit den Pfeiltasten oder durch Wischen wechselst du zwischen Kapiteln.</li>
-    <li>Mit einem eigenen Kennzeichenkatalog erhältst du für jedes vollständig gesammelte Land eine Glückwunschkarte.</li>
+    <li>Online lädt die Seite den Kennzeichenkatalog automatisch von GitHub. Für jedes im Sammeljahr vollständige Land erhältst du eine Glückwunschkarte.</li>
     <li>Speichere einzelne Grafiken als PNG oder alle zusammen als ZIP. Die CSV enthält sämtliche Tabellen und Jahre, auch Einträge ohne Datum.</li>
   </ol>
   <p>Deine Datei wird nur auf deinem Gerät verarbeitet.</p>

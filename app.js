@@ -7,12 +7,12 @@ import {csv,enrich,recap,collectionYears,completedCountries} from './core.js';
 import {yearPicker} from './year-picker.js';
 import {pngArchive,posterNumber} from './archive.js';
 import {sqliteOptions} from './resources.js';
-import {localCatalog,validateCatalog,MAX_CATALOG_BYTES} from './catalog.js';
+import {loadCatalog,validateCatalog,MAX_CATALOG_BYTES} from './catalog.js?v=2';
 
 const $=s=>document.querySelector(s);
 const dialog=$('#presentation'),covers=$('#covers'),card=$('#card');
 let tables=[],rows=[],model=null,loadId=0;
-let mapping=[],mappingPromise,extraTable,dateKey;
+let mapping=[],mappingPromise=loadCatalog(),extraTable,dateKey;
 
 function status(s,error=false){
   $('#status').textContent=s;
@@ -136,7 +136,6 @@ async function load(file){
     const buffer=await file.arrayBuffer();
     if(id!==loadId)return;
     const bytes=decodeBackup(new Uint8Array(buffer),window.pako.Inflate);
-    mappingPromise??=localCatalog().catch(()=>[]);
     const [{loaded,seen},catalog]=await Promise.all([loadTables(bytes),mappingPromise]);
     if(id!==loadId)return;
     tables=loaded;

@@ -26,11 +26,13 @@ Acht Kapitel zeigen deine Funde, den ersten Sammeltag, Länder, den Tagesrekord,
 
 <br clear="right">
 
-## Optionaler Kennzeichenkatalog
+## Kennzeichenkatalog
 
-Das Repository enthält keinen fremden Kennzeichenkatalog. Ohne Katalog funktionieren die acht Standardkapitel und der CSV-Export der Originaltabellen. Einträge der Kategorie `laender`, denen kein Land zugeordnet werden kann, erscheinen zusammen als „Unbekannt“.
+**Online** lädt die Seite beim Öffnen automatisch eine feste Version der [Druckvorlage von DerWahreManni](https://github.com/DerWahreManni/DerWahreManni.github.io/blob/d49f872336a160206d2742959dcfe652467d680f/fehlende-kennzeichen-druckvorlage.html) von GitHub. Der Browser prüft die SHA-256-Prüfsumme und liest ausschließlich den JSON-Katalog aus dem Text. Die Seite führt keinen Code aus der Vorlage aus. Der Katalog wird nicht mit dem Projekt verteilt.
 
-Wenn dir ein eigener vollständiger Katalog vorliegt, wähle nach dem Import **Katalog laden (JSON)**. Die App ergänzt die CSV um die Tabelle `recap_zuordnung`, löst Länderkürzel auf und prüft auf vollständig gesammelte Länder. Der ausgewählte Katalog bleibt bis zum Neuladen im Tab verfügbar.
+**Offline oder bei einem fehlgeschlagenen Abruf** kannst du nach dem Import über **Katalog laden (JSON)** einen eigenen vollständigen Katalog auswählen. Ohne Katalog funktionieren die acht Standardkapitel und der CSV-Export der Originaltabellen. Nicht zuordenbare Einträge der Kategorie `laender` erscheinen als „Unbekannt“.
+
+Mit Katalog ergänzt die App die CSV um die Tabelle `recap_zuordnung`, löst Länderkürzel auf und prüft auf vollständig gesammelte Länder. Der Katalog steht bis zum Neuladen im Tab zur Verfügung.
 
 ### Dateiformat
 
@@ -52,7 +54,7 @@ Die JSON-Datei enthält ein Array mit bis zu 50.000 Einträgen und ist höchsten
 ## Datenschutz und Export
 
 - Die App sendet keine Backups oder ausgewählten Kataloge an einen Server. Es gibt keine Telemetrie, keine extern geladenen Schriften und keine dauerhafte Speicherung der ausgewählten Dateien im Browser.
-- Beim Besuch einer gehosteten Version ruft der Browser die Website beim jeweiligen Hoster ab. Für die vollständig lokale Nutzung öffne die entpackte `index.html`.
+- Beim Besuch einer gehosteten Version ruft der Browser die Website beim Hoster und den öffentlichen Katalog bei `raw.githubusercontent.com` ab. GitHub erhält dabei die IP-Adresse und die Herkunftsdomain der Seite. Der Browser sendet keine Cookies, Seitenpfade oder Backupdaten mit. Für den Abruf gilt ein Zeitlimit von sechs Sekunden. Für die vollständig lokale Nutzung öffne die entpackte `index.html`.
 - CSV-Dateien enthalten alle Originaltabellen und können persönliche Informationen enthalten. Prüfe Exporte und Screenshots vor dem Teilen. Hänge echte Backups auch bei Fehlerberichten nicht an.
 - Die CSV verwendet UTF-8 mit BOM und Semikolon. `__table` benennt die Quelltabelle. Binärdaten erscheinen als Hexadezimaltext, große Ganzzahlen als Dezimaltext. Potenzielle Tabellenkalkulationsformeln erhalten ein führendes Apostroph. NULL und Leertext bleiben im Export nicht unterscheidbar. Behalte das Originalbackup zur Wiederherstellung.
 - Die Story zählt gespeicherte Zeilen in `gesehen`. Die Spalte `datum` hat Vorrang. Die App erkennt unter anderem `TT.MM.JJJJ`, ISO-Daten und Unix-Zeitstempel. Sie gruppiert nach UTC-Kalendertagen. Funde ohne gültiges Datum bleiben in der CSV erhalten.
@@ -81,7 +83,7 @@ Der Test öffnet die öffentliche Version aus `dist/` ohne Netzwerk und verwende
 
 ### Eigener Katalog für die lokale Entwicklung
 
-Wenn du bei jedem Start denselben Katalog nutzen möchtest, lege deine Datei als `mapping.json` im Projektordner ab. Der lokale Entwicklungsserver liest sie beim ersten Import. Für den Doppelklick erzeugt `npm run catalog:local` daraus die private Begleitdatei `catalog.local.js`. Erneuere sie nach Änderungen oder entferne sie, wenn der Katalog nicht mehr automatisch geladen werden soll. Verwende nur selbst erzeugte Begleitdateien. Beide Dateien sind von Git und dem öffentlichen Build ausgeschlossen.
+Auf `localhost` und `127.0.0.1` lädt die App beim Öffnen nur die lokale `mapping.json` aus dem Projektordner. Für den Doppelklick erzeugt `npm run catalog:local` daraus die private Begleitdatei `catalog.local.js`. Erneuere sie nach Änderungen oder entferne sie, wenn der Katalog nicht mehr automatisch geladen werden soll. Verwende nur selbst erzeugte Begleitdateien. Beide Dateien sind von Git und dem öffentlichen Build ausgeschlossen.
 
 ## Statisch veröffentlichen
 
