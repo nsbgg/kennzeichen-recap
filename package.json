@@ -1,0 +1,19 @@
+{
+  "name": "kennzeichen-recap",
+  "license": "MIT",
+  "private": true,
+  "description": "Lokaler CSV-Export und animierter Jahresrückblick für Kennzeichensammler-Backups",
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c rollup.config.mjs",
+    "dist": "npm run build && node release.cjs",
+    "catalog:local": "node local-catalog.mjs",
+    "test:import": "node release.cjs && node import-check.mjs",
+    "test": "node --test --experimental-test-isolation=none",
+    "start": "node server.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.64.1",
+    "rollup": "4.60.1"
+  }
+}
